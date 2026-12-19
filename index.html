@@ -2,65 +2,717 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>WaterPump.pk - Water Pump Solutions</title>
-  <meta name="description" content="Explore water pumps for residential, agricultural, commercial and industrial needs in Pakistan.">
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>WaterPump.pk | Find the Right Water Pump</title>
+
+<meta name="description" content="Explore water pumps for homes, agriculture, businesses and industrial applications in Pakistan. Visit WaterPump.pk to discover available products.">
+
+<style>
+:root {
+  --blue: #0878d1;
+  --dark: #102b46;
+  --light: #f2f8fd;
+  --text: #526579;
+  --white: #ffffff;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--dark);
+  background: var(--white);
+  line-height: 1.7;
+}
+
+a {
+  text-decoration: none;
+}
+
+.container {
+  width: 90%;
+  max-width: 1160px;
+  margin: auto;
+}
+
+/* Navigation */
+
+.navbar {
+  background: #fff;
+  border-bottom: 1px solid #e8eef4;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 76px;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: 800;
+  color: var(--blue);
+}
+
+.logo span {
+  color: var(--dark);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+.nav-links a {
+  color: var(--dark);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.nav-links a:hover {
+  color: var(--blue);
+}
+
+.nav-btn, .primary-btn {
+  background: var(--blue);
+  color: white !important;
+  padding: 12px 23px;
+  border-radius: 7px;
+  display: inline-block;
+  font-weight: 700;
+  transition: .25s;
+}
+
+.nav-btn:hover, .primary-btn:hover {
+  background: #0561ad;
+  transform: translateY(-2px);
+}
+
+/* Hero */
+
+.hero {
+  background: linear-gradient(120deg, #eaf5ff, #f8fbff);
+  padding: 100px 0;
+  overflow: hidden;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.1fr .9fr;
+  align-items: center;
+  gap: 55px;
+}
+
+.eyebrow {
+  display: inline-block;
+  background: #dceeff;
+  color: var(--blue);
+  padding: 7px 15px;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 22px;
+}
+
+.hero h1 {
+  font-size: clamp(36px, 5vw, 55px);
+  line-height: 1.15;
+  letter-spacing: -1.8px;
+  margin-bottom: 23px;
+}
+
+.hero h1 span {
+  color: var(--blue);
+}
+
+.hero p {
+  color: var(--text);
+  font-size: 17px;
+  max-width: 550px;
+  margin-bottom: 30px;
+}
+
+.hero-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.secondary-btn {
+  color: var(--dark);
+  background: white;
+  padding: 12px 23px;
+  border: 1px solid #dce6ef;
+  border-radius: 7px;
+  font-weight: 700;
+}
+
+.hero-image {
+  background: white;
+  padding: 15px;
+  border-radius: 20px;
+  box-shadow: 0 20px 60px #164a751c;
+}
+
+.hero-image img {
+  width: 100%;
+  height: 370px;
+  object-fit: cover;
+  border-radius: 13px;
+  display: block;
+}
+
+/* Intro */
+
+.intro {
+  padding: 85px 0;
+  text-align: center;
+}
+
+.section-label {
+  color: var(--blue);
+  font-size: 13px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.section-title {
+  font-size: 35px;
+  margin: 12px 0;
+  line-height: 1.25;
+}
+
+.section-description {
+  color: var(--text);
+  max-width: 690px;
+  margin: 0 auto;
+}
+
+/* Categories */
+
+.categories {
+  background: var(--light);
+  padding: 85px 0;
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.category-card {
+  background: white;
+  border: 1px solid #e8eef4;
+  border-radius: 13px;
+  overflow: hidden;
+  transition: .3s;
+}
+
+.category-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 15px 35px #153c5a12;
+}
+
+.category-card img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  display: block;
+}
+
+.card-content {
+  padding: 25px;
+}
+
+.card-content h3 {
+  font-size: 20px;
+  margin-bottom: 9px;
+}
+
+.card-content p {
+  font-size: 14px;
+  color: var(--text);
+  margin-bottom: 17px;
+}
+
+.card-link {
+  color: var(--blue);
+  font-weight: 700;
+  font-size: 14px;
+}
+
+/* About */
+
+.about {
+  padding: 90px 0;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 60px;
+}
+
+.about-image img {
+  width: 100%;
+  height: 370px;
+  object-fit: cover;
+  border-radius: 15px;
+}
+
+.about-text h2 {
+  font-size: 34px;
+  line-height: 1.25;
+  margin: 13px 0 20px;
+}
+
+.about-text p {
+  color: var(--text);
+  margin-bottom: 18px;
+}
+
+/* Benefits */
+
+.benefits {
+  background: var(--light);
+  padding: 80px 0;
+}
+
+.benefit-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.benefit {
+  background: white;
+  padding: 30px;
+  border-radius: 12px;
+  border: 1px solid #e8eef4;
+}
+
+.benefit-icon {
+  font-size: 30px;
+  margin-bottom: 13px;
+}
+
+.benefit h3 {
+  margin-bottom: 10px;
+}
+
+.benefit p {
+  color: var(--text);
+  font-size: 14px;
+}
+
+/* CTA */
+
+.cta {
+  padding: 85px 20px;
+  text-align: center;
+  background: linear-gradient(120deg, #086bb9, #0b8ce8);
+  color: white;
+}
+
+.cta h2 {
+  font-size: 35px;
+  margin-bottom: 15px;
+}
+
+.cta p {
+  max-width: 600px;
+  margin: 0 auto 27px;
+  color: #e5f3ff;
+}
+
+.cta .primary-btn {
+  background: white;
+  color: var(--blue) !important;
+}
+
+/* Footer */
+
+footer {
+  background: #10263b;
+  color: white;
+  padding: 45px 0 20px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 40px;
+  margin-bottom: 35px;
+}
+
+footer h3 {
+  margin-bottom: 13px;
+}
+
+footer p, footer a {
+  color: #c3d2df;
+  font-size: 14px;
+}
+
+footer a:hover {
+  color: white;
+}
+
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.copyright {
+  border-top: 1px solid #34495d;
+  padding-top: 20px;
+  text-align: center;
+}
+
+/* Mobile */
+
+@media(max-width: 850px) {
+  .hero-grid, .about-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    padding: 65px 0;
+  }
+
+  .hero-image img {
+    height: 300px;
+  }
+
+  .category-grid, .benefit-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media(max-width: 600px) {
+  .nav-inner {
+    flex-direction: column;
+    gap: 13px;
+    padding: 15px 0;
+  }
+
+  .nav-links {
+    gap: 17px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .nav-links a {
+    font-size: 12px;
+  }
+
+  .hero h1 {
+    font-size: 36px;
+  }
+
+  .category-grid, .benefit-grid,
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .section-title, .about-text h2,
+  .cta h2 {
+    font-size: 28px;
+  }
+}
+</style>
 </head>
+
 <body>
 
-<header>
-  <h2>WaterPump.pk</h2>
-  <a href="https://waterpump.pk/">Visit Website</a>
+<!-- NAVIGATION -->
+<header class="navbar">
+  <div class="container nav-inner">
+    <a class="logo" href="https://waterpump.pk/">
+      WaterPump<span>.pk</span>
+    </a>
+
+    <nav class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#categories">Categories</a>
+      <a href="#contact">Contact</a>
+      <a class="nav-btn" href="https://waterpump.pk/" target="_blank" rel="noopener">
+        Visit Website ↗
+      </a>
+    </nav>
+  </div>
 </header>
 
-<section class="hero">
-  <h1>Find the Right Water Pump for Your Needs</h1>
-  <p>
-    Explore water pumps for homes, farms, businesses
-    and industrial applications in Pakistan.
-  </p>
-  <a class="button" href="https://waterpump.pk/">
-    Explore Water Pumps
-  </a>
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="container hero-grid">
+
+    <div>
+      <span class="eyebrow">WATER PUMP SOLUTIONS IN PAKISTAN</span>
+
+      <h1>
+        Find the Right Water Pump
+        <span>for Your Needs.</span>
+      </h1>
+
+      <p>
+        Explore water pumps for homes, agriculture,
+        businesses and industrial applications.
+        Find different pumping options in one place.
+      </p>
+
+      <div class="hero-actions">
+        <a class="primary-btn"
+           href="https://waterpump.pk/"
+           target="_blank" rel="noopener">
+          Explore Products →
+        </a>
+
+        <a class="secondary-btn" href="#about">
+          Learn More
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-image">
+      <img
+        src="https://images.unsplash.com/photo-1581092921461-eab62e97a780?w=900"
+        alt="Industrial water pump equipment">
+    </div>
+
+  </div>
 </section>
 
-<section class="content">
-  <h2>About WaterPump.pk</h2>
-  <p>
-    WaterPump.pk is an online platform where customers
-    can explore different water pumps and pumping
-    solutions for their needs.
-  </p>
+<!-- INTRO -->
+<section class="intro">
+  <div class="container">
+    <span class="section-label">WELCOME TO WATERPUMP.PK</span>
 
-  <h2>Explore Pump Categories</h2>
+    <h2 class="section-title">
+      Water Pump Shopping Made Easier
+    </h2>
 
-  <div class="cards">
-    <div class="card">
-      <h3>Domestic Water Pumps</h3>
-      <p>Explore pumps for everyday household water needs.</p>
+    <p class="section-description">
+      Finding a suitable water pump can take time.
+      We aim to make product discovery easier by
+      bringing different water pump options together
+      for customers across Pakistan.
+    </p>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="categories" id="categories">
+  <div class="container">
+
+    <div class="section-heading">
+      <span class="section-label">OUR CATEGORIES</span>
+      <h2 class="section-title">Explore Water Pump Options</h2>
+      <p class="section-description">
+        Discover different types of pumps for different applications.
+      </p>
     </div>
 
-    <div class="card">
-      <h3>Submersible Pumps</h3>
-      <p>Discover submersible pumping options.</p>
-    </div>
+    <div class="category-grid">
 
-    <div class="card">
-      <h3>Solar Water Pumps</h3>
-      <p>Explore solar-powered pumping solutions.</p>
+      <div class="category-card">
+        <img src="https://images.unsplash.com/photo-1548337138-e87d889cc369?w=700"
+             alt="Water pumping equipment">
+        <div class="card-content">
+          <h3>Domestic Water Pumps</h3>
+          <p>Explore water pump options for everyday household requirements.</p>
+          <a class="card-link" href="https://waterpump.pk/">
+            Explore Products →
+          </a>
+        </div>
+      </div>
+
+      <div class="category-card">
+        <img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?w=700"
+             alt="Solar panels">
+        <div class="card-content">
+          <h3>Solar Water Pumps</h3>
+          <p>Discover solar-powered pumping options for different applications.</p>
+          <a class="card-link" href="https://waterpump.pk/">
+            Explore Products →
+          </a>
+        </div>
+      </div>
+
+      <div class="category-card">
+        <img src="https://images.unsplash.com/photo-1516937941344-00b4e0337589?w=700"
+             alt="Industrial equipment">
+        <div class="card-content">
+          <h3>Industrial Pumps</h3>
+          <p>Explore pumping equipment for commercial and industrial needs.</p>
+          <a class="card-link" href="https://waterpump.pk/">
+            Explore Products →
+          </a>
+        </div>
+      </div>
+
     </div>
   </div>
-
-  <a class="button" href="https://waterpump.pk/">
-    Visit WaterPump.pk
-  </a>
 </section>
 
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="container about-grid">
+
+    <div class="about-image">
+      <img
+        src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=900"
+        alt="Engineering and technical equipment">
+    </div>
+
+    <div class="about-text">
+      <span class="section-label">ABOUT US</span>
+
+      <h2>A Better Way to Explore Water Pumps</h2>
+
+      <p>
+        WaterPump.pk is an online platform focused on
+        water pumps and related products in Pakistan.
+      </p>
+
+      <p>
+        Whether you're looking for a pump for your home,
+        farm or business, our goal is to help you explore
+        available options and product information.
+      </p>
+
+      <a class="primary-btn"
+         href="https://waterpump.pk/"
+         target="_blank" rel="noopener">
+        Visit WaterPump.pk →
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<!-- BENEFITS -->
+<section class="benefits">
+  <div class="container">
+
+    <div class="section-heading">
+      <span class="section-label">WHY WATERPUMP.PK</span>
+      <h2 class="section-title">A Simple Way to Explore</h2>
+    </div>
+
+    <div class="benefit-grid">
+
+      <div class="benefit">
+        <div class="benefit-icon">💧</div>
+        <h3>Different Pump Options</h3>
+        <p>Explore different water pump types for different requirements.</p>
+      </div>
+
+      <div class="benefit">
+        <div class="benefit-icon">🔍</div>
+        <h3>Easy Product Discovery</h3>
+        <p>Browse available products and explore their information.</p>
+      </div>
+
+      <div class="benefit">
+        <div class="benefit-icon">🏠</div>
+        <h3>Multiple Applications</h3>
+        <p>Find options for residential, agricultural and business needs.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta" id="contact">
+  <div class="container">
+    <h2>Looking for a Water Pump?</h2>
+
+    <p>
+      Visit WaterPump.pk and explore available water pump
+      options for your requirements.
+    </p>
+
+    <a class="primary-btn"
+       href="https://waterpump.pk/"
+       target="_blank" rel="noopener">
+      Visit Our Website ↗
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
 <footer>
-  <p>© WaterPump.pk | Pakistan</p>
-  <a href="https://waterpump.pk/">Official Website</a>
+  <div class="container">
+
+    <div class="footer-grid">
+
+      <div>
+        <h3>WaterPump.pk</h3>
+        <p>
+          An online platform for exploring water pumps
+          and pumping solutions in Pakistan.
+        </p>
+      </div>
+
+      <div>
+        <h3>Quick Links</h3>
+        <div class="footer-links">
+          <a href="#home">Home</a>
+          <a href="#about">About Us</a>
+          <a href="#categories">Categories</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </div>
+
+      <div>
+        <h3>Visit Us</h3>
+        <div class="footer-links">
+          <a href="https://waterpump.pk/"
+             target="_blank" rel="noopener">
+            Official Website ↗
+          </a>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="copyright">
+      <p>© 2026 WaterPump.pk. All rights reserved.</p>
+    </div>
+
+  </div>
 </footer>
 
 </body>
